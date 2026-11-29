@@ -1,7 +1,6 @@
 // Drawn Cards' server half: settings, the card folder, reviews, and the
 // teacher's two tools. Cards are files in the learner's vault; schedules and the
 // review log live in the plugin's data directory.
-import { spawn } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
@@ -9,6 +8,7 @@ import type { AgentTool } from "@earendil-works/pi-agent-core";
 import type { PluginBackendContext } from "learnharness-plugin-api";
 import { createCardFile, setStatus, slugFor } from "./card-file.ts";
 import { TEACHER_INSTRUCTIONS } from "./instructions.ts";
+import { launchDetached } from "./launch.ts";
 import { matchPoints, suggestRating, type PointResult } from "./matcher.ts";
 import { checkRetention, Session, type Rating } from "./schedule.ts";
 import { openStore } from "./store.ts";
@@ -32,7 +32,7 @@ const text = (value: unknown) => (typeof value === "string" ? value : "");
 
 function defaultOpener(uri: string): void {
 	const [command, args] = process.platform === "darwin" ? ["open", [uri]] : process.platform === "win32" ? ["cmd", ["/c", "start", "", uri]] : ["xdg-open", [uri]];
-	spawn(command as string, args as string[], { detached: true, stdio: "ignore" }).unref();
+	launchDetached(command as string, args as string[]);
 }
 
 export function validateSettings(patch: Record<string, unknown>, old: Settings): Settings {

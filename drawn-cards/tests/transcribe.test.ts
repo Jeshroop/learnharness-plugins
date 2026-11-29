@@ -65,6 +65,18 @@ test("starts the transcriber once with the launch command, then transcribes", as
 	} finally { await server?.close(); }
 });
 
+test("a launch command that does not exist is an error, not a crash", async () => {
+	const result = await transcribe(pcm, { url: `http://127.0.0.1:${await closedPort()}/transcribe`, launch: "/nonexistent/drawn-cards-stt", waitMs: 600 });
+	assert.ok("error" in result);
+	await new Promise(resolve => setTimeout(resolve, 100));
+});
+
+test("launchDetached survives a program that does not exist", async () => {
+	const { launchDetached } = await import("../src/launch.ts");
+	launchDetached("/nonexistent/drawn-cards-opener", ["obsidian://open"]);
+	await new Promise(resolve => setTimeout(resolve, 200));
+});
+
 test("gives up after the wait when the launched transcriber never answers", async () => {
 	let calls = 0;
 	const spawnFn: SpawnLike = () => { calls++; return { unref() {} }; };

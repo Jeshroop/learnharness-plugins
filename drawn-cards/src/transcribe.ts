@@ -2,9 +2,9 @@
 // on this machine: POST <url> as application/octet-stream → {"text": "..."}.
 // When it is not running and a launch command is set, start it once and wait
 // for GET /health. Audio never goes anywhere but a loopback address.
-import { spawn } from "node:child_process";
+import { launchDetached, type SpawnLike } from "./launch.ts";
 
-export type SpawnLike = (command: string, args: string[], options: { detached: boolean; stdio: "ignore" }) => { unref(): void };
+export type { SpawnLike } from "./launch.ts";
 
 export interface TranscribeOptions {
 	url: string;
@@ -38,11 +38,12 @@ export async function transcribe(pcm: Buffer, opts: TranscribeOptions): Promise<
 		const launch = opts.launch?.trim();
 		if (!launch) return { error: "The transcriber is not running." };
 		const [command, ...args] = launch.split(/\s+/);
-		try { (opts.spawnFn ?? (spawn as unknown as SpawnLike))(command!, args, { detached: true, stdio: "ignore" }).unref(); }
-		catch (error) { return { error: `Could not start the transcriber: ${(error as Error).message}` }; }
+		let launchError: Error | null = null;
+		launchDetached(command!, args, opts.spawnFn, error => { launchError = error; });
 		const deadline = Date.now() + (opts.waitMs ?? 20_000);
 		let up = false;
-		while (Date.now() < deadline && !(up = await healthy())) await sleep(POLL_MS);
+		while (Date.now() < deadline && !launchError && !(up = await healthy())) await sleep(POLL_MS);
+		if (launchError) return { error: `Could not start the transcriber: ${(launchError as Error).message}` };
 		if (!up) return { error: "The transcriber did not start in time." };
 	}
 
