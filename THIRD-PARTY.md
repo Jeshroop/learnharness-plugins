@@ -19,4 +19,10 @@ package in `node_modules/` after `npm ci`.
   from the Drawing Pad plugin in [LearnHarness](https://github.com/amosblomqvist/learnharness) (AGPL-3.0).
 - `sdk/` holds the plugin API types from LearnHarness's authoring kit (AGPL-3.0).
 
+## Bundled into Drawn Cards' build
+
+| Component | Licence |
+| --- | --- |
+| [ts-fsrs](https://github.com/open-spaced-repetition/ts-fsrs) | MIT |
+
 Map and Formats bundle no third-party code.
