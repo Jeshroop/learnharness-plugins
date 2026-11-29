@@ -9,6 +9,7 @@ tests.
 | [`sketch/`](sketch/) | A lightweight Excalidraw whiteboard for working problems: send a drawing with your answer, or keep it. | Early |
 | [`formats/`](formats/) | New question formats: fill in the blank and choose the graph, an "Ask as…" switch on each card, and a Format button for the next question. | Early |
 | [`map/`](map/) | A map of the ideas you're learning and the evidence that you've mastered them. | Early |
+| [`drawn-cards/`](drawn-cards/) | Flashcards you draw yourself in Obsidian Excalidraw: the tutor picks what deserves a card, you review by saying the answer aloud, FSRS schedules it. | Early |
 
 ## Install a plugin
 
@@ -16,7 +17,7 @@ You need Node.js (tested with 24) and LearnHarness 0.6.1 or newer.
 
 ```sh
 git clone https://github.com/Jeshroop/learnharness-plugins.git
-cd learnharness-plugins/sketch        # or map, formats
+cd learnharness-plugins/sketch        # or map, formats, drawn-cards
 npm ci
 npm run install:local -- "<plugins folder>"
 ```

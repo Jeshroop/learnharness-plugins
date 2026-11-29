@@ -1,0 +1,11 @@
+{
+  "apiVersion": 1,
+  "id": "drawn-cards",
+  "name": "Drawn Cards",
+  "version": "0.1.0",
+  "minAppVersion": "0.6.1",
+  "description": "The tutor picks what deserves a card; you draw it in Obsidian Excalidraw and review it later by saying the answer aloud.",
+  "main": "main.js",
+  "backend": "backend.cjs",
+  "styles": "styles.css"
+}
